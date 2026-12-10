@@ -38,7 +38,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
       -o /out/youless-sim ./cmd/youless-sim
 
 # ── simulated YouLess (not published) ────────────────────────────────────────
-FROM alpine:3.24 AS sim
+FROM alpine:3.25 AS sim
 RUN adduser -D -H -u 10001 youless
 COPY --from=build /out/youless-sim /usr/local/bin/youless-sim
 USER youless
@@ -46,7 +46,7 @@ EXPOSE 8081
 ENTRYPOINT ["/usr/local/bin/youless-sim", "-listen", ":8081"]
 
 # ── runtime ──────────────────────────────────────────────────────────────────
-FROM alpine:3.24
+FROM alpine:3.25
 # ca-certificates: InfluxDB over HTTPS. Time zones are built into the binary.
 RUN apk add --no-cache ca-certificates \
  && adduser -D -H -u 10001 youless
