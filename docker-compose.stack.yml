@@ -61,7 +61,7 @@ services:
         max-file: "3"
 
   telegraf:
-    image: telegraf:1.40
+    image: telegraf:1.41
     container_name: youless-tig-telegraf
     restart: unless-stopped
     depends_on:
