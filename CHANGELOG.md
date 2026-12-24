@@ -5,6 +5,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
 ### Changed
 - `.env.example` now holds only the settings for youless-tig with your own
   InfluxDB; the complete stack has its own `.env.stack.example`. Both are split
@@ -15,6 +17,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Clearer explanation of ports: the API always listens on 8080 inside the
   container, `YOULESS_TIG_PORT` only chooses the port on the Docker host
   (the example settings files, both compose files, docs/configuration.md).
+
+### Dependencies
+- Image based on Alpine 3.25 (was 3.24) and rebuilt with the latest Go 1.27
+  patch release.
+- Complete stack: InfluxDB 2.10, Grafana 13.4, Telegraf 1.41.
 
 ## [0.1.0] - 2026-10-15
 
